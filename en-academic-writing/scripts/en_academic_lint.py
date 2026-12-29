@@ -51,7 +51,7 @@ def strip_math_and_cmds(text: str) -> str:
     return t
 
 
-def check_text(path: Path, intro_mode: bool = False) -> int:
+def check_text(path: Path, intro_mode: bool = False, math_mode: bool = False) -> int:
     text = path.read_text(encoding="utf-8")
     is_tex = path.suffix.lower() == ".tex"
     lines = strip_comments(text, is_tex)
@@ -100,6 +100,19 @@ def check_text(path: Path, intro_mode: bool = False) -> int:
                 print(f"[L{lineno}] Intro label dump (omit theorem/eq labels in Intro): {tm.group(0)}")
                 findings += 1
 
+    if math_mode:
+        math_pats = [
+            ("Lazy proof filler", r"\b(?:obviously|clearly|it is easy to see|trivially|easily follows)\b"),
+            ("Forward ref / circularity risk", r"\b(?:by \([^)]+\) below|from Equation \([^)]+\) below|by Definition [0-9.]+ below)\b"),
+            ("Non-math buzzword in derivation", r"\b(?:operator caliber|parameter coupling|strict alignment|closed-loop verification)\b"),
+        ]
+        for lineno, line in lines:
+            for label, pat in math_pats:
+                for m in re.finditer(pat, line, re.IGNORECASE):
+                    snippet = line[max(0, m.start() - 10) : min(len(line), m.end() + 10)]
+                    print(f"[L{lineno}] {label}: ...{snippet}...")
+                    findings += 1
+
     print(f"=== Total flags: {findings} (advisory read-only lint; review manually) ===")
     return 0
 
@@ -138,12 +151,13 @@ def main() -> int:
     parser.add_argument("target", nargs="?", type=Path, help="Target .tex/.md/.txt file to lint")
     parser.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"), help="Compare preserved citations/refs/labels/numbers")
     parser.add_argument("--intro", action="store_true", help="Enable strict Introduction checks (flag theorem/equation labels)")
+    parser.add_argument("--math", action="store_true", help="Enable strict math derivation/definition checks")
     args = parser.parse_args()
 
     if args.compare:
         compare_files(args.compare[0], args.compare[1])
     if args.target:
-        return check_text(args.target, intro_mode=args.intro)
+        return check_text(args.target, intro_mode=args.intro, math_mode=args.math)
     if not args.compare:
         parser.print_help()
     return 0

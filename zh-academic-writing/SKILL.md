@@ -1,6 +1,6 @@
 ---
 name: zh-academic-writing
-version: 2.4.0
+version: 2.5.0
 description: >-
   中文学术论文写作、语法纠错、语序优化、术语查证与去 AI 味精修技能（覆盖学位论文、期刊论文、开题报告、引言与文献综述）。
   在起草、改写、润色或审查中文学术文本时使用，严格执行现代汉语语法规范、GB/T 国家标准、段落首尾衔接、无循环论证与证据边界核查，
@@ -34,7 +34,7 @@ description: >-
 处理任何中文学术段落前，依次执行下列八遍检查；**禁止跳过逻辑树与裁剪步骤直接润色词句**。
 
 ### Pass 0：章节定位、嵌套逻辑树与详略裁剪（顶刊核心门禁）
-- **先定章节标准**：动手前先确认当前文本属**摘要 / 引言 / 正文推导（含附录，同正文标准） / 实证分析 / 总结与展望**哪一类，严格按 [references/section-guides.md](./references/section-guides.md) 对应规范执行（例如引言简写文献贡献、重点整合局限；摘要无公式无引文；附录严密程度与正文推导一致；结论零新增论断）。
+- **先定章节与子模式标准**：动手前先确认当前文本属**摘要 / 引言 / 正文推导（细分为“定义—性质”格式、“定理—证明”格式、数值格式分析，附录同正文标准） / 实证分析 / 总结与展望**哪一类，严格按 [references/section-guides.md](./references/section-guides.md) 与（若为推导/定义/附录）[references/math-derivations-and-definitions.md](./references/math-derivations-and-definitions.md) 执行。
 - **三篇及以上文献强制聚类**：严禁 `A 做了 X；B 做了 Y；C 做了 Z` 流水账。先归纳哪几篇研究同一类问题、共同确立了什么、核心分歧在哪里、共同卡在什么未解局限，再用**大逻辑套小逻辑**（如“总—分—总”包裹“并列共性 + 转折差异 + 因果递进”）组织段落，并匹配精炼层级逻辑词。
 - **问题相关性裁剪**：删去所有不直接支撑本文核心问题与创新点的文献技术路线（如无关的模型变体细节、辅助构造步骤）；核心文献详写，支撑文献概括合并，基准文献按类别打包。
 - **引言禁堆定理编号与证明零件**：在引言（尤其创新点）中，**禁止罗列具体 `定理 X.Y / 命题 X.Y / 引理 X.Y / 式 (X.Y)` 及证明工具细节**（如具体围道、辅助核函数、中间指数符号），只用顶刊评审人语言精炼陈述“先前研究没解决什么 → 本文解决了什么新问题/揭示了什么新认识”。
@@ -91,6 +91,7 @@ description: >-
 ## 参考文档导航（按需读取）
 
 - [references/section-guides.md](./references/section-guides.md) — **分章节写作规范**：摘要、引言、正文推导与附录（同正文标准）、实证分析、总结与展望各自的硬性规范与雷区。
+- [references/math-derivations-and-definitions.md](./references/math-derivations-and-definitions.md) — **数学推导与“定义—性质”专册**：DAG 公理依赖顺序（禁前向循环）、定义三层结构（定义体/紧要性质/简短作用）、推导详略裁剪三分法、符号连接与禁偷懒跳步词。
 - [references/nested-logic-and-journal-craft.md](./references/nested-logic-and-journal-craft.md) — **顶刊核心**：大逻辑套小逻辑嵌套结构、三篇及以上文献聚类法则、详略裁剪与引言“零定理编号”规范、审稿人视角五法则。
 - [references/grammar-and-syntax.md](./references/grammar-and-syntax.md) — 现代汉语语法、病句清零清单、多项定状语语序、“的/地/得”与去欧化句式。
 - [references/lexicon-and-terminology.md](./references/lexicon-and-terminology.md) — 术语查证流程、伪学术/黑话拦截表、证据力度动词梯队与 AI 味黑名单。

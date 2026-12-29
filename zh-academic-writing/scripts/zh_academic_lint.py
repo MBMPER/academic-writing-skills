@@ -45,7 +45,7 @@ def strip_comments(text: str, is_tex: bool) -> list[tuple[int, str]]:
     return lines
 
 
-def check_text(path: Path, intro_mode: bool = False) -> int:
+def check_text(path: Path, intro_mode: bool = False, math_mode: bool = False) -> int:
     text = path.read_text(encoding="utf-8")
     is_tex = path.suffix.lower() == ".tex"
     lines = strip_comments(text, is_tex)
@@ -141,6 +141,21 @@ def check_text(path: Path, intro_mode: bool = False) -> int:
                 print(f"[L{lineno}] 文献密集长段({zh_in_line}汉字, {len(cites_in_line)}处引用): 请核查是否已聚类综合、删去非核心技术路线")
                 findings += 1
 
+    # Math-mode checks: lazy proof fillers, forward refs, broken math phrasing, buzzwords inside derivations
+    if math_mode:
+        math_pats = [
+            ("偷懒跳步词", r"(?:易知|显然|不难看出|由此我们可见|由此我们可得|容易看出)"),
+            ("前向依赖/循环风险", r"(?:由下文|见下文|下文中的?\s*\\eqref|下文式|下文定义)"),
+            ("推导语病/冗余", r"(?:代入到|时且|按遵循|可得[，,]如下|可得[，,]解函数|使与文献|对概率结构[，,])"),
+            ("推导非数学腔", r"(?:参数耦合|严格对齐|实现[了]?[^。！？\n]{1,14}对齐|算子口径|耦合效应)"),
+        ]
+        for lineno, line in lines:
+            for label, pat in math_pats:
+                for m in re.finditer(pat, line):
+                    snippet = line[max(0, m.start() - 6) : min(len(line), m.end() + 8)]
+                    print(f"[L{lineno}] {label}: ...{snippet}...")
+                    findings += 1
+
     print(f"=== 共提示 {findings} 项（需结合语义人工确认，脚本不改写原文件）===")
     return 0
 
@@ -180,12 +195,13 @@ def main() -> int:
     parser.add_argument("target", nargs="?", type=Path, help="Target .tex/.md/.txt file to lint")
     parser.add_argument("--compare", nargs=2, type=Path, metavar=("BEFORE", "AFTER"), help="Compare preserved citations/refs/labels/numbers")
     parser.add_argument("--intro", action="store_true", help="Enable strict Introduction checks (flag theorem/equation refs and dense literature-parade paragraphs)")
+    parser.add_argument("--math", action="store_true", help="Enable strict math derivation/definition checks (lazy fillers, forward references, broken math phrasing)")
     args = parser.parse_args()
 
     if args.compare:
         compare_files(args.compare[0], args.compare[1])
     if args.target:
-        return check_text(args.target, intro_mode=args.intro)
+        return check_text(args.target, intro_mode=args.intro, math_mode=args.math)
     if not args.compare:
         parser.print_help()
     return 0

@@ -1,6 +1,6 @@
 # Academic Writing Skills (`zh-academic-writing` & `en-academic-writing`)
 
-**面向 SCI / 顶刊与学位论文的中英文学术写作、语法精修、嵌套逻辑构建与去 AI 腔双语技能套件（`v2.4.0`）**
+**面向 SCI / 顶刊与学位论文的中英文学术写作、语法精修、嵌套逻辑构建与去 AI 腔双语技能套件（`v2.5.0`）**
 
 > *A bilingual (Chinese & English) academic writing, grammar proofing, nested-logic synthesis, and scholarly de-AI skill suite built for Codex, Claude Code, and Google Antigravity.*
 
@@ -26,9 +26,10 @@
 ```text
 academic-writing-skills/
 ├── zh-academic-writing/
-│   ├── SKILL.md                                    # 中文 8-Pass 主指令 (v2.4.0)
+│   ├── SKILL.md                                    # 中文 8-Pass 主指令 (v2.5.0)
 │   ├── references/
 │   │   ├── section-guides.md                       # 摘要/引言/正文推导与附录/实证/结论五类规范
+│   │   ├── math-derivations-and-definitions.md     # 数学推导与“定义—性质”专册（DAG 无环/详略裁剪）
 │   │   ├── nested-logic-and-journal-craft.md       # 嵌套逻辑、多文献聚类、引言零定理编号、作者声音对齐
 │   │   ├── grammar-and-syntax.md                   # 现代汉语语法、紧缩主干法、病句清零、多项定状语、“的/地/得”
 │   │   ├── lexicon-and-terminology.md              # 术语查证四步法、AI 词汇六大类定义与“删壳还实”替代
@@ -37,9 +38,10 @@ academic-writing-skills/
 │   └── scripts/
 │       └── zh_academic_lint.py                     # 只读中文诊断脚本（含 --intro 与 --compare）
 ├── en-academic-writing/
-│   ├── SKILL.md                                    # English 8-Pass Master Protocol (v2.3.0)
+│   ├── SKILL.md                                    # English 8-Pass Master Protocol (v2.5.0)
 │   ├── references/
 │   │   ├── section-guides.md                       # Abstract / Intro / Theory & Appendix / Empirical / Conclusion
+│   │   ├── math-derivations-and-definitions.md     # Formal math & Definition-Property DAG guide
 │   │   ├── nested-logic-and-journal-craft.md       # 3+ citation clustering, deletion test, reviewer-grade habits
 │   │   ├── grammar-and-syntax.md                   # Articles, tense, agreement, that/which, modifiers, punctuation
 │   │   ├── cohesion-and-sentences.md               # Gopen & Swan, Williams & Bizup, Pinker, Sainani, Swales CARS
@@ -70,6 +72,9 @@ python zh-academic-writing/scripts/zh_academic_lint.py paper.tex
 
 # 中文引言严格审查（额外检测具体定理/公式编号、文献密集长段、创新点混入数据集）
 python zh-academic-writing/scripts/zh_academic_lint.py --intro section_01.tex
+
+# 中文正文推导与定义严格审查（检测偷懒跳步词、前向循环引用、推导语病）
+python zh-academic-writing/scripts/zh_academic_lint.py --math section_02.tex
 
 # 改写前后引用键、标签与数值守恒核验
 python zh-academic-writing/scripts/zh_academic_lint.py --compare before.tex after.tex

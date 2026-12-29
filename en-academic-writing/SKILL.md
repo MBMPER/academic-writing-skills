@@ -1,6 +1,6 @@
 ---
 name: en-academic-writing
-version: 2.3.0
+version: 2.5.0
 description: >-
   Comprehensive English academic paper writing, grammar proofing, syntax surgery, information-flow
   cohesion, domain terminology verification, and scholarly de-AI editing (journal articles, theses,
@@ -34,7 +34,7 @@ Use this skill to draft, revise, proofread, or audit English academic prose for 
 Execute all eight passes in order. Never jump directly to synonym swapping.
 
 ### Pass 0: Section Calibration, Nested Logic Tree & Proportional Compression
-- **Select the section guide first**: identify whether the text is **Abstract / Introduction / Body Derivations & Appendix (same standard as body) / Empirical Analysis / Conclusion & Outlook** and apply [references/section-guides.md](./references/section-guides.md) (e.g., terse contributions + integrated limitations in Introduction; zero formulas/cites in Abstract; full rigor + interpretation/boundary in Derivations & Appendix; zero new claims in Conclusion).
+- **Select the section and sub-mode first**: identify **Abstract / Introduction / Body Derivations & Appendix (Definition–Property setup vs. Theorem–Proof vs. Numerical Analysis — appendix matches body rigor) / Empirical Analysis / Conclusion & Outlook** and apply [references/section-guides.md](./references/section-guides.md) plus [references/math-derivations-and-definitions.md](./references/math-derivations-and-definitions.md) for formal math.
 - **Cluster 3+ papers**: never write a sequential literature parade (*"A did X. B did Y. C did Z."*). Group works solving the same underlying problem, synthesize shared takeaways and limits, pinpoint only the decisive divergence, and structure paragraphs with **macro logic wrapping micro logic** (e.g., *General–Specific–Synthesis* wrapping *Cluster Consensus + Contrast + Escalation*).
 - **Gap-relevance deletion test**: cut any technical route detail, sub-model variation, or auxiliary step that does not directly motivate a research question or contribution. Anchor papers get detail; support clusters get one tight clause; baselines get grouped by model family.
 - **No theorem-label dumping in Introductions**: inside Introduction contribution bullets, **omit specific `Theorem X.Y`, `Proposition X.Y`, `Lemma X.Y`, `Eq. (X.Y)` numbers and proof mechanics**; state crisply what unresolved gap in prior work is closed and what new result/insight is established.
@@ -94,6 +94,7 @@ Check every sentence systematically for:
 ## Reference Modules (Progressive Disclosure)
 
 - [references/section-guides.md](./references/section-guides.md) — **Section-specific guides**: Abstract, Introduction, Body Derivations & Appendix (identical rigor), Empirical Analysis, and Conclusion & Outlook.
+- [references/math-derivations-and-definitions.md](./references/math-derivations-and-definitions.md) — **Formal math & definitions guide**: DAG axiom order (no forward circularity), 3-layer Definition format (body / key properties / brief role), textbook-vs-original proof compression, symbol hygiene, and anti-hand-waving rules.
 - [references/nested-logic-and-journal-craft.md](./references/nested-logic-and-journal-craft.md) — **Top-journal core**: nested macro/micro logic, 3+ citation clustering, proportional compression, no-theorem-label Intro rule, and reviewer-grade positioning.
 - [references/grammar-and-syntax.md](./references/grammar-and-syntax.md) — Articles, tense by IMRaD move, agreement, `that`/`which`, modifiers, comma splices, parallelism, and math-prose rules.
 - [references/cohesion-and-sentences.md](./references/cohesion-and-sentences.md) — Gopen & Swan topic/stress & subject–verb proximity, Williams & Bizup actor/action & End-Weight, Pinker anti-curse-of-knowledge, long-sentence surgery, paragraph chaining, and Swales CARS non-circular Introductions.
